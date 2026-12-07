@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="th" manifest="/cache.appcache">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ตัวติดตั้ง เจลเบรค v[[VERSION_PLACEHOLDER]] (built [[BUILD_TIME_PLACEHOLDER]])</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body data-version="[[VERSION_PLACEHOLDER]]">
+  <main>
+    <div class="logoWrap">
+      <img class="logo" src="/logo.png" alt="เจลเบรค" />
+    </div>
+    <h1>ตัวติดตั้ง เจลเบรค</h1>
+    <div class="subtitle">เจลเบรค PS5 ออฟไลน์ • Wobkot • รองรับ FW 3.00–13.60</div>
+    <p id="status">กำลังแคชไฟล์ออฟไลน์...</p>
+    <p id="detail">กรุณารอสักครู่ อย่าปิดหน้านี้จนกว่าจะเสร็จสมบูรณ์</p>
+
+    <div id="progress" role="progressbar" aria-label="ดาวน์โหลดแคช" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div id="progressBar"></div>
+      <div id="percent">0%</div>
+    </div>
+    <div id="logContainer" hidden></div>
+  </main>
+
+  <footer id="footer">
+    <div class="footerMain">เจลเบรค v[[VERSION_PLACEHOLDER]] (built [[BUILD_TIME_PLACEHOLDER]])</div>
+    <div class="footerCredits">เครดิต: Edigax • ufm42 (Wobkot) • itsPLK (Autoloader / Payload Manager / elfldr) • john-tornblom (SDK) • jordyidk (Poops) • soniciso1 &amp; ntfargo (Relapse)</div>
+  </footer>
+
+  <div id="cacheCorruptOverlay" role="dialog" aria-modal="true" aria-labelledby="repairTitle" aria-describedby="repairMessage" hidden>
+    <div class="card">
+      <h2 id="repairTitle">ตรวจพบว่าแคช WebKit อาจเสียหาย</h2>
+      <p id="repairMessage">การล้างข้อมูล WebKit อาจแก้ปัญหาได้ โดยจะลบ AppCache, คุกกี้ และ local storage ของผู้ใช้ปัจจุบัน</p>
+      <div class="actions">
+        <button type="button" id="repair" class="btn primary" hidden>ล้างข้อมูล WebKit และลองใหม่</button>
+        <button type="button" id="cancelRepair" class="btn secondary">ยกเลิก</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/installer.js"></script>
+</body>
+</html>

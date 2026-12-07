@@ -1,0 +1,27 @@
+# Build & generated outputs
+build/
+backups/
+releases/*.elf
+releases/*.py
+releases/SHA256SUMS.txt
+frontend/dist/
+frontend/installer/logo.svg
+installer.elf
+ps5-litejb-host.py
+
+# Generated headers & metadata
+include/litejb_version.h
+include/file_registry.h
+include/file_registry.c
+assets/param.json
+
+# Compiled native third-party libs/outputs
+third_party/libmicrohttpd/
+third_party/ps5-unified-autoloader/autoloader.elf
+third_party/ps5-unified-autoloader/pldmgr.elf
+third_party/ps5-unified-autoloader/pldmgr_elf.c
+
+# OS / editor noise
+.DS_Store
+*.pyc
+__pycache__/
