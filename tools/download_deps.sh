@@ -120,7 +120,11 @@ print(f"{os.path.basename(dest)} ready ({resolved_tag}): {dest}")
 PY
 }
 
-ELFLDR_TAG="${ELFLDR_TAG:-$(git -C "$ELFLDR_SUBMODULE" describe --tags --always 2>/dev/null || echo v0.27-b57d0e9)}"
+ELFLDR_TAG="${ELFLDR_TAG:-$(git -C "$ELFLDR_SUBMODULE" describe --tags --always 2>/dev/null || echo latest)}"
+# If tag is a bare commit hash (no release), fall back to latest
+if [[ "$ELFLDR_TAG" =~ ^[0-9a-f]{7,40}$ ]]; then
+    ELFLDR_TAG="latest"
+fi
 download_release "$ELFLDR_REPO" "$ELFLDR_TAG" "$ELFLDR_DEST"
 
 if [ "${PLDMGR_FORCE_FETCH:-0}" = "1" ] || [ ! -f "$PLDMGR_DEST" ]; then
