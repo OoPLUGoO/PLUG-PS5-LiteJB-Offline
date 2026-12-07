@@ -9,7 +9,7 @@ if [ "$#" -ne 0 ]; then
 fi
 
 SCRIPT_DIR="$(pwd)"
-ROOT_ENV="$(cd "$SCRIPT_DIR/../../ps5-env" && pwd)/env.sh"
+ROOT_ENV="$SCRIPT_DIR/../../ps5-env/env.sh"
 if [ -f "$ROOT_ENV" ]; then
     # shellcheck disable=SC1090
     source "$ROOT_ENV"
