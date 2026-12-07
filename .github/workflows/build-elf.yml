@@ -6,8 +6,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    container:
-      image: ghcr.io/ps5-payload-dev/ps5-payload-sdk:latest
     steps:
       - uses: actions/checkout@v4
         with:
@@ -15,19 +13,35 @@ jobs:
 
       - name: Install build deps
         run: |
-          apt-get update
-          apt-get install -y python3 xxd make file
+          sudo apt-get update
+          sudo apt-get install -y python3 xxd make unzip wget
+
+      - name: Download PS5 Payload SDK
+        run: |
+          wget -q -O /tmp/ps5-payload-sdk.zip https://github.com/ps5-payload-dev/sdk/releases/download/v0.50/ps5-payload-sdk.zip
+          sudo mkdir -p /opt/ps5-payload-sdk
+          sudo unzip -q /tmp/ps5-payload-sdk.zip -d /opt
+          if [ ! -f /opt/ps5-payload-sdk/bin/prospero-clang ]; then
+            SDKDIR=$(find /opt -name prospero-clang -type f 2>/dev/null | head -n1 | xargs dirname | xargs dirname)
+            echo "Found SDK at: $SDKDIR"
+            sudo rm -rf /opt/ps5-payload-sdk
+            sudo ln -s "$SDKDIR" /opt/ps5-payload-sdk
+          fi
+          echo "PS5_PAYLOAD_SDK=/opt/ps5-payload-sdk" >> $GITHUB_ENV
+          ls /opt/ps5-payload-sdk/bin/prospero-clang
 
       - name: Download payload deps
         run: ./tools/download_deps.sh
 
       - name: Build release
-        run: ./build_release.sh
+        run: |
+          export PS5_PAYLOAD_SDK=/opt/ps5-payload-sdk
+          ./build_release.sh
 
       - name: Upload ELF
         uses: actions/upload-artifact@v4
         with:
-          name: PS5_LiteJB_เจลเบรค_ELF
+          name: PS5_LiteJB_jealbreak_ELF
           path: |
             releases/*.elf
             releases/*.py
