@@ -70,6 +70,6 @@ with tempfile.TemporaryDirectory() as temporary:
     ]
     require(all(position >= 0 for position in order), "modular index is missing Wobkot or orchestrator")
     require(order == sorted(order), "Wobkot scripts or first payload are out of order")
-    require("by Edigax" in html, "launcher index is missing Edigax branding")
+    require("เจลเบรค" in html, "launcher index is missing เจลเบรค branding")
 
 print("Modular Wobkot + Poops staging passed")
