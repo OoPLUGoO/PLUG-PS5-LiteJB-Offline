@@ -39,6 +39,8 @@ jobs:
         run: |
           export PS5_PAYLOAD_SDK=/opt/ps5-payload-sdk
           chmod +x ./build_release.sh || true
+          # Prevent icon regeneration from overwriting custom icons
+          touch assets/icon0.png assets/icon.ico assets/icon.png
           bash ./build_release.sh
 
       - name: Upload ELF
