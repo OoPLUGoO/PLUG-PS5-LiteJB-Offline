@@ -31,11 +31,14 @@ jobs:
           ls /opt/ps5-payload-sdk/bin/prospero-clang
 
       - name: Download payload deps
-        run: bash ./tools/download_deps.sh
+        run: |
+          chmod +x ./tools/download_deps.sh ./build_release.sh || true
+          bash ./tools/download_deps.sh
 
       - name: Build release
         run: |
           export PS5_PAYLOAD_SDK=/opt/ps5-payload-sdk
+          chmod +x ./build_release.sh || true
           bash ./build_release.sh
 
       - name: Upload ELF
